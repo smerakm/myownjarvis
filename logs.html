@@ -63,7 +63,39 @@
   <main>
     <a class="back" href="index.html">&larr; Jarvis</a>
     <h1>Logs</h1>
-    <p class="built">Rebuilt 2026-12-05 09:11 UTC &middot; source: logs &middot; last 30 days</p>
+    <p class="built">Rebuilt 2026-12-06 15:26 UTC &middot; source: logs &middot; last 30 days</p>
+  <section class="run">
+    <h2>2026-12-06 10:11:41</h2>
+    <div class="task">
+      <div class="task-head">
+        <span>Email Crawl - main</span>
+        <span class="badge skip">SKIPPED (not scheduled today)</span>
+      </div>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>Email Crawl - purge</span>
+        <span class="badge skip">SKIPPED (not scheduled today)</span>
+      </div>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>AIK Calendar - update</span>
+        <span class="badge bad">FAILED (exit 1)</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Wrote 107 events to index.html
+[main 425028e] update 2026-12-06
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+[stderr]
+To https://github.com/smerakm/aikp12calendar.git
+ ! [remote rejected] main -&gt; main (cannot lock ref &#x27;refs/heads/main&#x27;: is at 425028ecf2b88fe5ab4f6cd2a48560ce0465422d but expected e60fdd370cbcd1e13cdf903e4f6745a7eaf3d53c)
+error: failed to push some refs to &#x27;https://github.com/smerakm/aikp12calendar.git&#x27;</pre>
+      </details>
+    </div>
+  </section>
   <section class="run">
     <h2>2026-12-05 10:11:16</h2>
     <div class="task">
@@ -92,6 +124,19 @@ Wrote 107 events to index.html
 [stderr]
 To https://github.com/smerakm/aikp12calendar.git
    68b3567..e60fdd3  main -&gt; main</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>Publish logs page</span>
+        <span class="badge ok">OK</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>build: OK
+ignored 71 run(s) older than 30 days
+wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
+push: OK</pre>
       </details>
     </div>
   </section>
@@ -2556,136 +2601,6 @@ No meaningful changes to index.html, nothing to commit.</pre>
         <summary>output</summary>
         <pre>build: OK
 ignored 43 run(s) older than 30 days
-wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
-push: OK</pre>
-      </details>
-    </div>
-  </section>
-  <section class="run">
-    <h2>2026-11-06 10:05:02</h2>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - main</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Connecting to Gmail via IMAP...
-Found 124 unread, 218 from the last 9 days (280 unique candidates). Fetching headers...
-  fetched 10/280
-    ... 26 more progress lines ...
-  fetched 280/280
-279 messages to render. Fetching full content...
-  fetched 10/279
-    ... 26 more progress lines ...
-  fetched 279/279
-Categorizing 279 messages...
-Labeling and marking as read 179 messages...
-  processed 10/179
-    ... 16 more progress lines ...
-  processed 179/179
-Applied labels to 179/179, marked 179/179 as read.
-Rendering HTML page...
-Wrote 279 categorized messages to output/index.html
-Summarizing categories with Claude...
-  using the claude CLI (/Users/marek/.local/bin/claude) — no API credits spent
-  [1/9] Private / Personal (87 messages)...
-    ok — 8 highlights (64209 in / 1473 out, 0 cached)
-  [2/9] Account &amp; Security (12 messages)...
-    ok — 6 highlights (14351 in / 1676 out, 1032 cached)
-  [3/9] Orders &amp; Shipping (1 messages)...
-    ok — 1 highlights (2399 in / 264 out, 1032 cached)
-  [4/9] Finance (19 messages)...
-    ok — 8 highlights (8087 in / 1314 out, 1032 cached)
-  [5/9] Family / Kids monitoring (3 messages)...
-    ok — 2 highlights (3980 in / 664 out, 1032 cached)
-  [6/9] Social (18 messages)...
-    ok — 8 highlights (60072 in / 5399 out, 1032 cached)
-  [7/9] Sport notifications (40 messages)...
-    ok — 8 highlights (33298 in / 2180 out, 1032 cached)
-  [8/9] Offers (57 messages)...
-    ok — 8 highlights (97389 in / 3060 out, 1032 cached)
-  [9/9] Newsletter (42 messages)...
-    ok — 8 highlights (105750 in / 3506 out, 1032 cached)
-Wrote 9 summarized sections to output/enhancedSummary.html</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - purge</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Connecting to Gmail via IMAP...
-Found 31 messages matching: (label:newsletter OR label:newsletters OR label:social OR label:offers OR label:sport-notifications) is:read older_than:14d
-Fetching headers for review...
-  fetched 10/31
-    ... 2 more progress lines ...
-  fetched 31/31
-  [Fri, 23 Oct 2026 07:38:04 +0000] anonymous@example.com: Endast online: Köp 2, få 20% på utvalda produkter💥
-  [Wed, 21 Oct 2026 17:06:42 +0000] anonymous@example.com: Värmekläder för de kyligare dagarna🥶
-  [Wed, 21 Oct 2026 15:21:40 +0200] anonymous@example.com: Boka buffé! Spelkort ingår!
-  [Thu, 22 Oct 2026 14:04:57 +0000] anonymous@example.com: Job Opening
-  [Thu, 22 Oct 2026 19:47:21 +0000] anonymous@example.com: This week on AI kruh: October 15 - October 22, 2026
-  [Fri, 23 Oct 2026 06:30:48 +0000] anonymous@example.com: Håll koll på väskor och värdesaker
-  [Wed, 21 Oct 2026 04:05:01 -0600] anonymous@example.com: Vi blickar framåt mot helgen 🍁
-  [Thu, 22 Oct 2026 10:04:16 -0600] anonymous@example.com: Vinn en campingnatt i vårt Game Center! 🎉
-  [Wed, 21 Oct 2026 10:32:37 +0000] anonymous@example.com: 🏒 HÖSTLOVSCAMP U14 – V.43-44
-  [Wed, 21 Oct 2026 20:16:18 +0000] anonymous@example.com: Martin Kona - Technical Director reacted to this post: Amelia has a point.
-  [Wed, 21 Oct 2026 18:04:57 +0000] anonymous@example.com: View Christopher Fikeis’ post and your next steps
-  [Wed, 21 Oct 2026 17:48:14 +0100] anonymous@example.com: Will the Admin Role Evolve or Fade Away? 🌪️ Salesforce Acquires Braze for $5.66B
-  [Wed, 21 Oct 2026 19:07:07 +0000] anonymous@example.com: You have 3 new invitations
-  [Thu, 22 Oct 2026 15:17:10 +0000] anonymous@example.com: Dags att säkra årets friskvårdsbidrag!
-  [Wed, 21 Oct 2026 12:04:59 +0200] anonymous@example.com: ⏰Flash Sale for Filament | Up to 50% Off
-  [Fri, 23 Oct 2026 10:06:48 +0200] anonymous@example.com: 💫See What’s New | Create Something Different.
-  [Thu, 22 Oct 2026 17:00:39 +0000] anonymous@example.com: Kom i klubbtröjan – få 20 % på allt i butiken
-  [Wed, 21 Oct 2026 17:39:57 +0000] anonymous@example.com: Derby på lördag och butiksöppning i morgon!
-  [Thu, 22 Oct 2026 07:46:44 +0200] anonymous@example.com: 2 nya bostäder i din bevakning på Booli 🎉
-  [Wed, 21 Oct 2026 17:31:32 +0000] anonymous@example.com: Så blir AIK:s nya anläggning i Solna
-  [Wed, 21 Oct 2026 12:12:40 +0000] anonymous@example.com: Ready...steady...fly ✈️
-  [Thu, 22 Oct 2026 15:32:42 +0200] anonymous@example.com: Biljetter till AIK Fotbolls kommande hemmamatcher!
-  [Wed, 21 Oct 2026 17:25:17 +0000] anonymous@example.com: Take up to 10% off your next stay
-  [Thu, 22 Oct 2026 14:26:06 +0200] anonymous@example.com: Upp till 4000 kr i rabatt på vårens deltidsutbildningar
-  [Thu, 22 Oct 2026 17:03:23 +0100] anonymous@example.com: 5 Ways to Get More Out of Salesforce with Slack
-  [Fri, 23 Oct 2026 09:45:33 +0200] anonymous@example.com: Olycksfallsförsäkring - tre månader kostnadsfritt
-  [Wed, 21 Oct 2026 15:38:16 +0200] anonymous@example.com: Patrick Fjällborg har skrivit i forumet...
-  [Thu, 22 Oct 2026 05:31:13 +0000] anonymous@example.com: Här är julens nyheter!
-  [Wed, 21 Oct 2026 16:59:08 +0000] anonymous@example.com: Looking for a game to play on your TV?
-  [Fri, 23 Oct 2026 07:27:53 +0000] anonymous@example.com: Prästgården med nästan 240 års historia
-  [Thu, 22 Oct 2026 18:54:37 +0000] anonymous@example.com: You have 4 new invitations
-
-Deleting 31 messages...
-  moved to trash 10/31
-    ... 2 more progress lines ...
-  moved to trash 31/31
-Purging 31 messages from Trash...
-Permanently deleted 31 messages.</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>AIK Calendar - update</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Wrote 108 events to index.html
-No meaningful changes to index.html, nothing to commit.</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Publish logs page</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>build: OK
-ignored 42 run(s) older than 30 days
 wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
 push: OK</pre>
       </details>
