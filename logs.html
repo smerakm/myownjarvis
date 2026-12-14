@@ -63,7 +63,160 @@
   <main>
     <a class="back" href="index.html">&larr; Jarvis</a>
     <h1>Logs</h1>
-    <p class="built">Rebuilt 2026-12-13 09:30 UTC &middot; source: logs &middot; last 30 days</p>
+    <p class="built">Rebuilt 2026-12-14 09:15 UTC &middot; source: logs &middot; last 30 days</p>
+  <section class="run">
+    <h2>2026-12-14 10:05:02</h2>
+    <div class="task">
+      <div class="task-head">
+        <span>Email Crawl - main</span>
+        <span class="badge ok">OK</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Connecting to Gmail via IMAP...
+Found 213 unread, 212 from the last 9 days (347 unique candidates). Fetching headers...
+  fetched 10/347
+    ... 33 more progress lines ...
+  fetched 347/347
+324 messages to render. Fetching full content...
+  fetched 10/324
+    ... 31 more progress lines ...
+  fetched 324/324
+Categorizing 324 messages...
+Labeling and marking as read 146 messages...
+  processed 10/146
+    ... 13 more progress lines ...
+  processed 146/146
+Applied labels to 146/146, marked 146/146 as read.
+Rendering HTML page...
+Wrote 324 categorized messages to output/index.html
+Summarizing categories with Claude...
+  using the claude CLI (/Users/marek/.local/bin/claude) — no API credits spent
+  [1/10] Private / Personal (163 messages)...
+    ok — 8 highlights (65153 in / 1632 out, 0 cached)
+  [2/10] School (2 messages)...
+    ok — 2 highlights (2512 in / 355 out, 1032 cached)
+  [3/10] Account &amp; Security (12 messages)...
+    ok — 7 highlights (15528 in / 2057 out, 1032 cached)
+  [4/10] Orders &amp; Shipping (1 messages)...
+    ok — 1 highlights (2250 in / 243 out, 1032 cached)
+  [5/10] Finance (7 messages)...
+    ok — 5 highlights (6669 in / 1453 out, 1032 cached)
+  [6/10] Family / Kids monitoring (4 messages)...
+    ok — 2 highlights (4351 in / 669 out, 1032 cached)
+  [7/10] Social (19 messages)...
+    ok — 7 highlights (66201 in / 4481 out, 1032 cached)
+  [8/10] Sport notifications (30 messages)...
+    ok — 8 highlights (20667 in / 2013 out, 1032 cached)
+  [9/10] Offers (56 messages)...
+    ok — 8 highlights (96411 in / 2710 out, 1032 cached)
+  [10/10] Newsletter (30 messages)...
+    ok — 8 highlights (83592 in / 5567 out, 1032 cached)
+Wrote 10 summarized sections to output/enhancedSummary.html</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>Email Crawl - purge</span>
+        <span class="badge ok">OK</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Connecting to Gmail via IMAP...
+Found 61 messages matching: (label:newsletter OR label:newsletters OR label:social OR label:offers OR label:sport-notifications) is:read older_than:14d
+Fetching headers for review...
+  fetched 10/61
+    ... 5 more progress lines ...
+  fetched 61/61
+  [Sat, 28 Nov 2026 15:03:55 +0000] anonymous@example.com: What Does Being a Salesforce Developer Look Like in 2026?
+  [Sun, 29 Nov 2026 11:22:26 +0000] anonymous@example.com: Win 100,000 Spenn in our Christmas competition
+  [Fri, 27 Nov 2026 10:39:02 +0000] anonymous@example.com: Black Friday är här – få 100 kr extra rabatt!
+  [Fri, 27 Nov 2026 13:15:06 +0000] anonymous@example.com: Caféschema VT-27
+  [Fri, 27 Nov 2026 18:42:53 +0000] anonymous@example.com: You have  10+ new messages
+  [Sun, 29 Nov 2026 08:01:58 +0000] anonymous@example.com: Kde si letos užít kouzelný advent? (OS)
+  [Sun, 29 Nov 2026 09:16:01 +0000] anonymous@example.com: NU släpper vi vårt 1:a adventserbjudande!
+  [Fri, 27 Nov 2026 21:32:27 +0000] anonymous@example.com: ⏰ 90 minuter kvar på 5 % extra
+  [Fri, 27 Nov 2026 12:59:19 +0000] anonymous@example.com: Domare 29/11 x2
+  [Sun, 29 Nov 2026 18:37:57 +0000] anonymous@example.com: You have  10+ new messages
+  [Mon, 30 Nov 2026 06:05:28 +0000] anonymous@example.com: Watch AWS re:Invent live this week
+  [Fri, 27 Nov 2026 04:17:00 -0800] anonymous@example.com: Sista chansen att spara under Black Friday
+  [Sun, 29 Nov 2026 19:31:11 +0100] anonymous@example.com: Ansökan är mottagen
+  [Sun, 29 Nov 2026 08:12:24 +0000] anonymous@example.com: Dags för säsongens sista match
+  [Sun, 29 Nov 2026 16:03:13 +0000] anonymous@example.com: ⏰ Last Chance to Save 20% off!
+  [Mon, 30 Nov 2026 06:00:34 +0000] anonymous@example.com: XTRA XMAS DEALS – fynda inför jul!
+  [Fri, 27 Nov 2026 18:00:20 +0100] anonymous@example.com: Du har 60 kr i bonus till söndag
+  [Sun, 29 Nov 2026 05:04:26 -0600] anonymous@example.com: Söndagsplaner? Black Week-fynda! 🙌
+  [Fri, 27 Nov 2026 16:11:27 +0100] anonymous@example.com: Takbox Packline NX Traveller Sport 6795 kr
+  [Fri, 27 Nov 2026 18:04:56 +0000] anonymous@example.com: Barack Obama, President of the United States of America, is popular in your network
+  [Fri, 27 Nov 2026 19:56:38 +0000] anonymous@example.com: marek.smerak, we’ve just added a film you might like
+  [Fri, 27 Nov 2026 20:41:26 +0000] anonymous@example.com: Salesforce Senior Manager, IT Compliance &amp; Content Strategy recently posted
+  [Mon, 30 Nov 2026 08:13:13 +0000] anonymous@example.com: Black Week är inte över än 🖤
+  [Sat, 28 Nov 2026 08:01:19 +0000] anonymous@example.com: Funderar du fortfarande?
+  [Fri, 27 Nov 2026 18:37:31 +0000] anonymous@example.com: OBS - Varning för LÅGA priser🚨
+  [Sun, 29 Nov 2026 14:00:30 +0000] anonymous@example.com: Kallelse Hockeyfritids: Hockeyfritids 2026-12-02 15:00 för Matej Smerak
+  [Mon, 30 Nov 2026 06:15:10 +0000] anonymous@example.com: Sista dagen. Slutar 23:59.
+  [Sun, 29 Nov 2026 08:01:46 +0000] anonymous@example.com: Fynda julklapparna – BW slutar snart 🎄
+  [Fri, 27 Nov 2026 16:57:10 +0100] anonymous@example.com: Senaste nytt från våra landslag
+  [Fri, 27 Nov 2026 19:56:29 +0000] anonymous@example.com: Kids update: Recap for Kids
+  [Fri, 27 Nov 2026 17:00:54 +0000] anonymous@example.com: BLACK FRIDAY – fynda ikväll!
+  [Sun, 29 Nov 2026 15:31:58 +0000] anonymous@example.com: The Picklist | Salesforce Accused of Poaching Customers, Boutique Consultancies and Agentforce Coworker Updates
+  [Fri, 27 Nov 2026 14:36:04 +0100] anonymous@example.com: Intresseanmälan: UFORCE – investera i nästa generations försvarsteknik
+  [Mon, 30 Nov 2026 08:45:33 +0000] anonymous@example.com: What to watch this week
+  [Sun, 29 Nov 2026 12:29:01 +0100] anonymous@example.com: Tre steg och du är med i kväll
+  [Sun, 29 Nov 2026 19:07:11 +0000] anonymous@example.com: Sista chansen: Upp till 80%* 💥
+  [Sun, 29 Nov 2026 09:16:38 +0100] anonymous@example.com: Takbox Thule Motion 3 - fri frakt eller gratis montering
+  [Sun, 29 Nov 2026 17:15:10 +0000] anonymous@example.com: Custom stänger på måndag
+  [Mon, 30 Nov 2026 09:46:25 +0100] anonymous@example.com: ⏰ Final 24 Hours — Your Last Chance to Save Big
+  [Sat, 28 Nov 2026 09:37:03 +0000] anonymous@example.com: Weekly preview: Tiskovka Ronnyho Deily a výjezd do Zlína
+  [Sun, 29 Nov 2026 11:17:07 +0000] anonymous@example.com: Årets största REA - Fyndläge!💥
+  [Sat, 28 Nov 2026 19:21:21 +0000] anonymous@example.com: 🔥 Topp 10 – det alla köper just nu
+  [Fri, 27 Nov 2026 18:48:41 +0100] anonymous@example.com: 12 miljoner i vinster på söndag
+  [Sat, 28 Nov 2026 11:32:34 +0000] anonymous@example.com: Fyndläge - Upp till 80% rabatt!💥
+  [Mon, 30 Nov 2026 08:04:54 +0000] anonymous@example.com: Dzmitry Osipau wants to join your network
+  [Fri, 27 Nov 2026 14:54:52 +0100] anonymous@example.com: Julkampanj Stadium
+  [Sun, 29 Nov 2026 10:38:44 +0100] anonymous@example.com: Din bonus på 60 kr – final i kväll
+  [Fri, 27 Nov 2026 13:32:35 +0000] anonymous@example.com: MISSA INTE: Årets största REA 🚨
+  [Fri, 27 Nov 2026 17:59:10 +0000] anonymous@example.com: How to Get a Job Outside of Salesforce | Conga Integration Disabled
+  [Fri, 27 Nov 2026 17:04:57 +0000] anonymous@example.com: Sista timmarna med 5 % extra! ⏰
+  [Mon, 30 Nov 2026 07:55:25 +0000] anonymous@example.com: CYBER MONDAY – bara idag
+  [Fri, 27 Nov 2026 09:42:21 +0000] anonymous@example.com: Black Friday är här – unika erbjudanden 🔥
+  [Fri, 27 Nov 2026 18:32:16 +0000] anonymous@example.com: 1700-talshus tomt i åtta år – får inte bli bostad
+  [Sat, 28 Nov 2026 08:10:37 +0000] anonymous@example.com: Tusentals produkter till Outlet-priser🔥
+  [Fri, 27 Nov 2026 16:13:20 +0000] anonymous@example.com: How far can you get with G, C and D?
+  [Sat, 28 Nov 2026 10:00:58 +0000] anonymous@example.com: Sista helgen med BLACK WEEKS – fynda nu!
+  [Sun, 29 Nov 2026 08:12:30 +0000] anonymous@example.com: Vänta inte för länge ⏰
+  [Sun, 29 Nov 2026 17:06:45 +0000] anonymous@example.com: Ett personligt tack från mig
+  [Sat, 28 Nov 2026 18:41:36 +0000] anonymous@example.com: You have  10+ new messages
+  [Fri, 27 Nov 2026 15:05:36 +0000] anonymous@example.com: Black week-erbjudande på SM-finalbiljetter
+  [Fri, 27 Nov 2026 08:05:06 -0600] anonymous@example.com: Black Week går in i slutspurten 💥
+
+Deleting 61 messages...
+  moved to trash 10/61
+    ... 5 more progress lines ...
+  moved to trash 61/61
+Purging 61 messages from Trash...
+Permanently deleted 61 messages.</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>AIK Calendar - update</span>
+        <span class="badge ok">OK</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Wrote 107 events to index.html
+[main f5d51f0] update 2026-12-14
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+[stderr]
+To https://github.com/smerakm/aikp12calendar.git
+   9593576..f5d51f0  main -&gt; main</pre>
+      </details>
+    </div>
+  </section>
   <section class="run">
     <h2>2026-12-13 10:13:48</h2>
     <div class="task">
@@ -92,6 +245,19 @@ Wrote 107 events to index.html
 [stderr]
 To https://github.com/smerakm/aikp12calendar.git
    81f58bc..9593576  main -&gt; main</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>Publish logs page</span>
+        <span class="badge bad">ERROR</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>build: OK
+ignored 79 run(s) older than 30 days
+wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
+Command &#x27;[&#x27;git&#x27;, &#x27;push&#x27;, &#x27;origin&#x27;, &#x27;main&#x27;]&#x27; timed out after 120 seconds</pre>
       </details>
     </div>
   </section>
@@ -2586,46 +2752,6 @@ To https://github.com/smerakm/aikp12calendar.git
         <summary>output</summary>
         <pre>build: OK
 ignored 51 run(s) older than 30 days
-wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
-push: OK</pre>
-      </details>
-    </div>
-  </section>
-  <section class="run">
-    <h2>2026-11-14 10:05:02</h2>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - main</span>
-        <span class="badge skip">SKIPPED (not scheduled today)</span>
-      </div>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - purge</span>
-        <span class="badge skip">SKIPPED (not scheduled today)</span>
-      </div>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>AIK Calendar - update</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Wrote 108 events to index.html
-No meaningful changes to index.html, nothing to commit.</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Publish logs page</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>build: OK
-ignored 50 run(s) older than 30 days
 wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
 push: OK</pre>
       </details>
