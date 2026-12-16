@@ -63,7 +63,196 @@
   <main>
     <a class="back" href="index.html">&larr; Jarvis</a>
     <h1>Logs</h1>
-    <p class="built">Rebuilt 2026-12-15 09:05 UTC &middot; source: logs &middot; last 30 days</p>
+    <p class="built">Rebuilt 2026-12-16 09:57 UTC &middot; source: logs &middot; last 30 days</p>
+  <section class="run">
+    <h2>2026-12-16 10:05:00</h2>
+    <div class="task">
+      <div class="task-head">
+        <span>Email Crawl - main</span>
+        <span class="badge ok">OK</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Connecting to Gmail via IMAP...
+Found 208 unread, 241 from the last 9 days (375 unique candidates). Fetching headers...
+  fetched 10/375
+    ... 36 more progress lines ...
+  fetched 375/375
+339 messages to render. Fetching full content...
+  fetched 10/339
+    ... 32 more progress lines ...
+  fetched 339/339
+Categorizing 339 messages...
+Labeling and marking as read 166 messages...
+  processed 10/166
+    ... 15 more progress lines ...
+  processed 166/166
+Applied labels to 166/166, marked 166/166 as read.
+Rendering HTML page...
+Wrote 339 categorized messages to output/index.html
+Summarizing categories with Claude...
+  using the claude CLI (/Users/marek/.local/bin/claude) — no API credits spent
+  [1/9] Private / Personal (159 messages)...
+    ok — 8 highlights (71866 in / 2191 out, 0 cached)
+  [2/9] Account &amp; Security (11 messages)...
+    ok — 6 highlights (13250 in / 1545 out, 1032 cached)
+  [3/9] Orders &amp; Shipping (3 messages)...
+    ok — 2 highlights (2773 in / 474 out, 1032 cached)
+  [4/9] Finance (12 messages)...
+    ok — 7 highlights (7847 in / 998 out, 1032 cached)
+  [5/9] Family / Kids monitoring (5 messages)...
+    ok — 3 highlights (5236 in / 925 out, 1032 cached)
+  [6/9] Social (20 messages)...
+    ok — 8 highlights (68193 in / 5247 out, 1032 cached)
+  [7/9] Sport notifications (30 messages)...
+    ok — 8 highlights (21121 in / 2447 out, 1032 cached)
+  [8/9] Offers (62 messages)...
+    ok — 8 highlights (100715 in / 3131 out, 1032 cached)
+  [9/9] Newsletter (37 messages)...
+    ok — 8 highlights (103893 in / 4202 out, 1032 cached)
+Wrote 9 summarized sections to output/enhancedSummary.html</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>Email Crawl - purge</span>
+        <span class="badge bad">FAILED (exit 1)</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Connecting to Gmail via IMAP...
+Found 48 messages matching: (label:newsletter OR label:newsletters OR label:social OR label:offers OR label:sport-notifications) is:read older_than:14d
+Fetching headers for review...
+  fetched 10/48
+    ... 3 more progress lines ...
+  fetched 48/48
+  [Tue, 01 Dec 2026 06:23:05 +0000] anonymous@example.com: Svag för sekelskifte?
+  [Mon, 30 Nov 2026 05:05:55 -0600] anonymous@example.com: Cyber Monday: rean slutar i morgon
+  [Mon, 30 Nov 2026 17:06:30 +0100] anonymous@example.com: Build reports via AI of your CRM &amp; ERP data | The Integration Insider #20
+  [Tue, 01 Dec 2026 17:03:54 +0100] anonymous@example.com: Säg hej till Busen &amp; Busan!
+  [Tue, 01 Dec 2026 16:35:32 +0000] anonymous@example.com: Idag är det brandvarnarens dag!
+  [Mon, 30 Nov 2026 04:05:17 -0600] anonymous@example.com: Sista chansen - upp till 40% rabatt! ⏰
+  [Tue, 01 Dec 2026 04:04:58 +0000] anonymous@example.com: 30 people viewed your profile
+  [Tue, 01 Dec 2026 12:26:37 +0100] anonymous@example.com: Janette har tagits bort som ledare i Ledarsidan
+  [Mon, 30 Nov 2026 12:19:29 +0000] anonymous@example.com: SISTA CHANSEN - Upp till 80% Rabatt!😱
+  [Tue, 01 Dec 2026 09:47:11 +0100] anonymous@example.com: Redo för BenifexDeals julkalender?
+  [Wed, 02 Dec 2026 08:00:44 +0000] anonymous@example.com: Vi hjälper dig hitta rätt julklapp!
+  [Mon, 30 Nov 2026 10:55:16 +0000] anonymous@example.com: 🚨 LAST CHANCE! Black Friday is almost over!
+  [Mon, 30 Nov 2026 15:31:17 +0000] anonymous@example.com: En sista påminnelse från mig ⏰
+  [Mon, 30 Nov 2026 09:36:38 +0000] anonymous@example.com: Ändringar i veckan!
+  [Mon, 30 Nov 2026 20:32:47 +0000] anonymous@example.com: Lars Böttcher - Co-Founder and Group General Counsel reacted to this post: Got my Claude Architect -…
+  [Mon, 30 Nov 2026 17:00:18 +0000] anonymous@example.com: All Eyes on Salesforce’s Q3 | Claude Code Overtakes Copilot 
+  [Wed, 02 Dec 2026 08:29:09 +0100] anonymous@example.com: Growing your Rapidi integration? Save 20% until 7 Dec
+  [Mon, 30 Nov 2026 12:50:04 +0000] anonymous@example.com: Důležité informace k rezervaci parkování na Letišti Praha
+  [Mon, 30 Nov 2026 19:06:46 +0000] anonymous@example.com: ÅNEJ! ⏰ 😱 Tiden rinner ut...
+  [Mon, 30 Nov 2026 19:10:14 +0000] anonymous@example.com: Bara TIMMAR kvar - Sista chansen! ⏰
+  [Tue, 01 Dec 2026 07:35:27 +0100] anonymous@example.com: Jesper Rönndahl om arbetslivets märkligheter och vart är jobben och ekonomin på väg?
+  [Tue, 01 Dec 2026 18:04:56 +0000] anonymous@example.com: View Michal Pechoucek’s post (1738 reactions) and your next steps
+  [Wed, 02 Dec 2026 08:47:32 +0000] anonymous@example.com: Stockholm! XXL x Columbia öppnar i morgon 🔥
+  [Tue, 01 Dec 2026 14:28:01 +0000] anonymous@example.com: Kallelse Team 13 U14: Träningsmatch Almtuna - INTRESSEANMÄLAN 2027-01-03 08:00 för Matej Smerak
+  [Wed, 02 Dec 2026 07:22:34 +0100] anonymous@example.com: 2 nya bostäder i din bevakning på Booli 🎉
+  [Mon, 30 Nov 2026 09:50:12 +0000] anonymous@example.com: Kallelse Team 13 U14: Träning - plastis 2026-12-03 18:00 för Matej Smerak
+  [Tue, 01 Dec 2026 09:05:34 +0000] anonymous@example.com: Ho ho hå, nu kör vi på!
+  [Wed, 02 Dec 2026 07:03:46 +0000] anonymous@example.com: Víno, které stojí za to darovat i archivovat 🍷
+  [Tue, 01 Dec 2026 12:56:53 +0000] anonymous@example.com: It&#x27;s Black Friday, but on a Tuesday
+  [Tue, 01 Dec 2026 07:24:20 +0100] anonymous@example.com: 1 ny bostad i din bevakning på Booli 🎉
+  [Mon, 30 Nov 2026 16:10:24 +0000] anonymous@example.com: Give the gift of Airbnb this holiday season
+  [Tue, 01 Dec 2026 14:34:34 +0100] anonymous@example.com: Till dig som spelare eller anhörig
+  [Tue, 01 Dec 2026 20:00:06 +0000] anonymous@example.com: Kallelse Motionslag Herr-Syd: Innebandy 2026-12-06 21:00 för Marek Smerak
+  [Wed, 02 Dec 2026 00:17:46 +0000] anonymous@example.com: Are you ready for a chance to WIN a luxury family escape to Vietnam
+  [Wed, 02 Dec 2026 06:11:19 +0000] anonymous@example.com: Julklappstips från Husqvarna 🎁🎄
+  [Mon, 30 Nov 2026 10:01:41 +0000] anonymous@example.com: FEL newsletter 11/2026
+  [Mon, 30 Nov 2026 18:33:59 +0000] anonymous@example.com: Solstriden i Solna avgjord – lägenheterna får byggas
+  [Mon, 30 Nov 2026 14:24:47 +0100] anonymous@example.com: Intresseanmälan: Neuralink – investera i framtidens hjärn-dator-teknologi
+  [Tue, 01 Dec 2026 03:40:13 -0600] anonymous@example.com: Travel Tuesday: rean slutar inatt
+  [Mon, 30 Nov 2026 16:19:34 +0000] anonymous@example.com: Open-source nástroje pro vývoj a management
+  [Mon, 30 Nov 2026 19:58:07 +0000] anonymous@example.com: Check your tax details are accurate
+  [Mon, 30 Nov 2026 14:01:28 +0000] anonymous@example.com: Ikväll börjar Streamhjälpen 2026!
+  [Tue, 01 Dec 2026 15:30:22 +0100] anonymous@example.com: Rabattkod från vår sko sponsor och julklappstips från STC  
+  [Tue, 01 Dec 2026 18:43:32 +0000] anonymous@example.com: You have 1 new invitation
+  [Mon, 30 Nov 2026 05:35:26 -0600] anonymous@example.com: Black Week slutar idag
+  [Tue, 01 Dec 2026 06:23:37 -0600] anonymous@example.com: Travel Tuesday: rean slutar inatt
+  [Tue, 01 Dec 2026 08:02:58 -0600] anonymous@example.com: Första luckan är öppen! 🎁
+  [Tue, 01 Dec 2026 14:55:05 +0100] anonymous@example.com: Viktigt!  AIK föräldrar bemanning 
+
+Deleting 48 messages...
+  moved to trash 10/48
+  moved to trash 20/48
+[stderr]
+Traceback (most recent call last):
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/purge_old.py&quot;, line 67, in main
+    conn.uid(&quot;copy&quot;, uid, TRASH)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 890, in uid
+    typ, dat = self._simple_command(name, command, *args)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1230, in _simple_command
+    return self._command_complete(name, self._command(name, *args))
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1047, in _command_complete
+    typ, data = self._get_tagged_response(tag, expect_bye=logout)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1173, in _get_tagged_response
+    self._get_response()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1075, in _get_response
+    resp = self._get_line()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1183, in _get_line
+    line = self.readline()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 323, in readline
+    line = self.file.readline(_MAXLINE + 1)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py&quot;, line 704, in readinto
+    return self._sock.recv_into(b)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1241, in recv_into
+    return self.read(nbytes, buffer)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1099, in read
+    return self._sslobj.read(len, buffer)
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1006, in _command
+    self.send(data + CRLF)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 332, in send
+    self.sock.sendall(data)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1204, in sendall
+    v = self.send(byte_view[count:])
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1173, in send
+    return self._sslobj.write(data)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/purge_old.py&quot;, line 86, in &lt;module&gt;
+    main()
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/purge_old.py&quot;, line 82, in main
+    conn.logout()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 642, in logout
+    typ, dat = self._simple_command(&#x27;LOGOUT&#x27;)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1230, in _simple_command
+    return self._command_complete(name, self._command(name, *args))
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1008, in _command
+    raise self.abort(&#x27;socket error: %s&#x27; % val)
+imaplib.abort: socket error: [Errno 32] Broken pipe</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>AIK Calendar - update</span>
+        <span class="badge bad">FAILED (exit 1)</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Wrote 105 events to index.html
+[main 2a7b815] update 2026-12-16
+ 1 file changed, 2 insertions(+), 71 deletions(-)
+[stderr]
+To https://github.com/smerakm/aikp12calendar.git
+ ! [remote rejected] main -&gt; main (cannot lock ref &#x27;refs/heads/main&#x27;: is at 2a7b815dc93786d8cf8c22f0024065a579f900e0 but expected f5d51f01f3a210dc13e77e6da198a05217bff226)
+error: failed to push some refs to &#x27;https://github.com/smerakm/aikp12calendar.git&#x27;</pre>
+      </details>
+    </div>
+  </section>
   <section class="run">
     <h2>2026-12-15 10:05:03</h2>
     <div class="task">
@@ -88,6 +277,19 @@
         <pre>[stdout]
 Wrote 107 events to index.html
 No meaningful changes to index.html, nothing to commit.</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>Publish logs page</span>
+        <span class="badge ok">OK</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>build: OK
+ignored 80 run(s) older than 30 days
+wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (31 run(s), 123 task(s))
+push: OK</pre>
       </details>
     </div>
   </section>
@@ -2595,203 +2797,6 @@ No meaningful changes to index.html, nothing to commit.</pre>
         <summary>output</summary>
         <pre>build: OK
 ignored 53 run(s) older than 30 days
-wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
-push: OK</pre>
-      </details>
-    </div>
-  </section>
-  <section class="run">
-    <h2>2026-11-16 10:05:06</h2>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - main</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Connecting to Gmail via IMAP...
-Found 180 unread, 202 from the last 9 days (305 unique candidates). Fetching headers...
-  fetched 10/305
-    ... 29 more progress lines ...
-  fetched 305/305
-284 messages to render. Fetching full content...
-  fetched 10/284
-    ... 27 more progress lines ...
-  fetched 284/284
-Categorizing 284 messages...
-Labeling and marking as read 158 messages...
-  processed 10/158
-    ... 14 more progress lines ...
-  processed 158/158
-Applied labels to 158/158, marked 158/158 as read.
-Rendering HTML page...
-Wrote 284 categorized messages to output/index.html
-Summarizing categories with Claude...
-  using the claude CLI (/Users/marek/.local/bin/claude) — no API credits spent
-  [1/9] Private / Personal (111 messages)...
-    ok — 8 highlights (67296 in / 1736 out, 0 cached)
-  [2/9] Account &amp; Security (14 messages)...
-    ok — 7 highlights (16051 in / 1919 out, 1032 cached)
-  [3/9] Orders &amp; Shipping (1 messages)...
-    ok — 1 highlights (2381 in / 237 out, 1032 cached)
-  [4/9] Finance (12 messages)...
-    ok — 4 highlights (5060 in / 884 out, 1032 cached)
-  [5/9] Family / Kids monitoring (4 messages)...
-    ok — 1 highlights (4055 in / 369 out, 1032 cached)
-  [6/9] Social (16 messages)...
-    ok — 6 highlights (53802 in / 3462 out, 1032 cached)
-  [7/9] Sport notifications (25 messages)...
-    ok — 9 highlights (18009 in / 2216 out, 1032 cached)
-  [8/9] Offers (63 messages)...
-    ok — 8 highlights (106671 in / 2730 out, 1032 cached)
-  [9/9] Newsletter (38 messages)...
-    ok — 8 highlights (90995 in / 3501 out, 1032 cached)
-Wrote 9 summarized sections to output/enhancedSummary.html</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - purge</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Connecting to Gmail via IMAP...
-Found 50 messages matching: (label:newsletter OR label:newsletters OR label:social OR label:offers OR label:sport-notifications) is:read older_than:14d
-Fetching headers for review...
-  fetched 10/50
-    ... 3 more progress lines ...
-  fetched 50/50
-  [Sun, 01 Nov 2026 14:09:23 +0000] anonymous@example.com: Kampanj på Nocpix 💥
-  [Mon, 02 Nov 2026 06:00:56 +0000] anonymous@example.com: Sista dagen: 15 % på träningstillbehör
-  [Fri, 30 Oct 2026 11:16:10 +0100] anonymous@example.com: 🎃Last Chance to Save on Halloween Deals!
-  [Sat, 31 Oct 2026 15:32:27 +0000] anonymous@example.com: Participate in Our 2026-27 Salesforce Salary Survey
-  [Fri, 30 Oct 2026 20:32:39 +0000] anonymous@example.com: Nitsuj is back… Justin’s got competition!
-  [Fri, 30 Oct 2026 15:49:49 +0100] anonymous@example.com: Patrick Fjällborg har skrivit i forumet...
-  [Sun, 01 Nov 2026 09:07:08 +0000] anonymous@example.com: Gruppträningsmånad hela november!
-  [Fri, 30 Oct 2026 13:54:18 +0100] anonymous@example.com: Your AI builds it. Where does it keep the data? | The Integration Insider #19
-  [Fri, 30 Oct 2026 18:04:55 +0000] anonymous@example.com: Jensen Huang, Founder and CEO, is popular in your network
-  [Fri, 30 Oct 2026 05:04:08 -0600] anonymous@example.com: Campa hela sommaren? 🤩
-  [Sat, 31 Oct 2026 05:45:36 +0000] anonymous@example.com: Kallelse Morgonträning U11 - U15: Morgonträning 2026-11-05 06:45 för Matej Smerak
-  [Fri, 30 Oct 2026 15:17:55 +0000] anonymous@example.com: Weekly preview: Duely v Ďolíčku a s Bournemouthem
-  [Sat, 31 Oct 2026 18:42:25 +0000] anonymous@example.com: You have 4 new invitations
-  [Fri, 30 Oct 2026 16:00:55 +0100] anonymous@example.com: Patrick Fjällborg har svarat i forumet...
-  [Fri, 30 Oct 2026 18:35:27 +0000] anonymous@example.com: U2 kommer till Stockholm – över 10 år sedan sist
-  [Sun, 01 Nov 2026 19:34:20 +0000] anonymous@example.com: 🔔 Reminder: Sing is now on Netflix
-  [Sun, 01 Nov 2026 06:32:08 +0000] anonymous@example.com: Sista dagen: Halloween-helg i Bromma idag 🎃
-  [Fri, 30 Oct 2026 15:58:40 +0100] anonymous@example.com: Stefan Norberg har svarat i forumet...
-  [Fri, 30 Oct 2026 15:55:30 +0100] anonymous@example.com: Patrick Fjällborg har svarat i forumet...
-  [Fri, 30 Oct 2026 10:21:37 +0000] anonymous@example.com: Upp till 45% rabatt på Robotgräsklippare! 🤖
-  [Fri, 30 Oct 2026 18:05:23 +0000] anonymous@example.com: How to Future-Proof Your Career in 2027 🎱 Is Tokenmaxxing Draining Your AI Budget?
-  [Sat, 31 Oct 2026 06:30:08 +0000] anonymous@example.com: En rysligt bra helg i vår butik i Bromma 🎃
-  [Fri, 30 Oct 2026 18:45:45 +0100] anonymous@example.com: Bingolotto fyller 35, var med på söndag
-  [Sat, 31 Oct 2026 09:00:38 +0000] anonymous@example.com: Missa inte helgens pangdeals i Bredden!
-  [Fri, 30 Oct 2026 15:04:39 +0000] anonymous@example.com: Topplagen i SSL drabbar samman
-  [Sun, 01 Nov 2026 19:40:50 +0000] anonymous@example.com: Solna - Hammarby: Sekretariatet
-  [Fri, 30 Oct 2026 13:31:47 +0000] anonymous@example.com: Vinn logebiljetter, middag, keps och halsduk till hemmamatchen mot Elfsborg!
-  [Fri, 30 Oct 2026 15:51:56 +0100] anonymous@example.com: Patrick Fjällborg har svarat i forumet...
-  [Sun, 01 Nov 2026 20:09:13 +0000] anonymous@example.com: Black November: Play Better, Pay Less!
-  [Sun, 01 Nov 2026 13:11:00 +0100] anonymous@example.com: Bingolotto 35 år ikväll, köp din lott
-  [Sun, 01 Nov 2026 19:34:43 +0000] anonymous@example.com: Domare 7/11 &amp; 8/11
-  [Fri, 30 Oct 2026 16:18:53 +0100] anonymous@example.com: Patrick Fjällborg har svarat i forumet...
-  [Mon, 02 Nov 2026 08:23:47 +0000] anonymous@example.com: Inspirerad av svenska framgången i New York?🗽👟
-  [Sat, 31 Oct 2026 09:15:15 +0000] anonymous@example.com: Kallelse Team 14 U13: Match 2026-11-04 19:10 för Matej Smerak
-  [Mon, 02 Nov 2026 08:04:56 +0000] anonymous@example.com: 32 people viewed your profile
-  [Fri, 30 Oct 2026 17:09:07 +0000] anonymous@example.com: Fyll 3Arena och Kanalplan till säsongsavslutningen!
-  [Sat, 31 Oct 2026 18:04:56 +0000] anonymous@example.com: View Thomas Charuhas’ post and your next steps
-  [Mon, 02 Nov 2026 07:45:51 +0000] anonymous@example.com: Hitta rätt till fars dag
-  [Sun, 01 Nov 2026 14:02:44 +0000] anonymous@example.com: Kallelse Hockeyfritids: Hockeyfritids 2026-11-04 15:00 för Matej Smerak
-  [Sun, 01 Nov 2026 15:32:29 +0000] anonymous@example.com: The Picklist ☕ Salesforce Launches AI Kill Switch, SFB Salary Survey Opens, and The Ecosystem: Boom or Bust?
-  [Mon, 02 Nov 2026 08:33:03 +0100] anonymous@example.com: A beginner’s guide to data integration
-  [Fri, 30 Oct 2026 18:58:21 +0000] anonymous@example.com: You have 4 new invitations
-  [Sun, 01 Nov 2026 08:04:57 +0000] anonymous@example.com: Z podzimu rovnou do ráje. Objevte nové exotické lety z Prahy (OS)
-  [Sun, 01 Nov 2026 17:11:57 +0000] anonymous@example.com: Se Storvreta IBK mot Nykvarn (17 nov) och Mullsjö (20 nov) till priset av en match!  Stänger 23.59 ikväll.
-  [Sun, 01 Nov 2026 12:15:56 +0000] anonymous@example.com: 11 failsafe northern lights tips
-  [Sun, 01 Nov 2026 18:37:56 +0000] anonymous@example.com: You have 4 new invitations
-  [Sat, 31 Oct 2026 12:40:32 +0000] anonymous@example.com: A simpler way to put ChatGPT to work
-  [Sun, 01 Nov 2026 19:55:41 +0000] anonymous@example.com: Domare 7/11 &amp; 8/11
-  [Fri, 30 Oct 2026 20:28:34 +0000] anonymous@example.com: Michal Verner - Salesforce Development Team Leader reacted to this post: ✅ Just checked off the Claude…
-  [Mon, 02 Nov 2026 06:15:45 +0000] anonymous@example.com: Allt för en magisk jul!
-
-Deleting 50 messages...
-  moved to trash 10/50
-    ... 3 more progress lines ...
-  moved to trash 50/50
-Purging 50 messages from Trash...
-Permanently deleted 50 messages.</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>AIK Calendar - update</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Wrote 108 events to index.html
-[main 9fabfcb] update 2026-11-16
- 1 file changed, 5 insertions(+), 5 deletions(-)
-[stderr]
-To https://github.com/smerakm/aikp12calendar.git
-   a614372..9fabfcb  main -&gt; main</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Publish logs page</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>build: OK
-ignored 52 run(s) older than 30 days
-wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
-push: OK</pre>
-      </details>
-    </div>
-  </section>
-  <section class="run">
-    <h2>2026-11-15 10:05:05</h2>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - main</span>
-        <span class="badge skip">SKIPPED (not scheduled today)</span>
-      </div>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - purge</span>
-        <span class="badge skip">SKIPPED (not scheduled today)</span>
-      </div>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>AIK Calendar - update</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Wrote 108 events to index.html
-[main a614372] update 2026-11-15
- 1 file changed, 8 insertions(+), 8 deletions(-)
-[stderr]
-To https://github.com/smerakm/aikp12calendar.git
-   6a64c72..a614372  main -&gt; main</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Publish logs page</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>build: OK
-ignored 51 run(s) older than 30 days
 wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
 push: OK</pre>
       </details>
