@@ -63,7 +63,39 @@
   <main>
     <a class="back" href="index.html">&larr; Jarvis</a>
     <h1>Logs</h1>
-    <p class="built">Rebuilt 2026-12-19 09:05 UTC &middot; source: logs &middot; last 30 days</p>
+    <p class="built">Rebuilt 2026-12-20 15:29 UTC &middot; source: logs &middot; last 30 days</p>
+  <section class="run">
+    <h2>2026-12-20 10:15:08</h2>
+    <div class="task">
+      <div class="task-head">
+        <span>Email Crawl - main</span>
+        <span class="badge skip">SKIPPED (not scheduled today)</span>
+      </div>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>Email Crawl - purge</span>
+        <span class="badge skip">SKIPPED (not scheduled today)</span>
+      </div>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>AIK Calendar - update</span>
+        <span class="badge bad">FAILED (exit 1)</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Wrote 105 events to index.html
+[main 7e3b652] update 2026-12-20
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+[stderr]
+To https://github.com/smerakm/aikp12calendar.git
+ ! [remote rejected] main -&gt; main (cannot lock ref &#x27;refs/heads/main&#x27;: is at 7e3b6523b1783005a1508f863d97d6269ef51093 but expected 038221069cfcf0defd7476a804bb666f8812c071)
+error: failed to push some refs to &#x27;https://github.com/smerakm/aikp12calendar.git&#x27;</pre>
+      </details>
+    </div>
+  </section>
   <section class="run">
     <h2>2026-12-19 10:05:05</h2>
     <div class="task">
@@ -88,6 +120,19 @@
         <pre>[stdout]
 Wrote 105 events to index.html
 No meaningful changes to index.html, nothing to commit.</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>Publish logs page</span>
+        <span class="badge ok">OK</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>build: OK
+ignored 85 run(s) older than 30 days
+wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
+push: OK</pre>
       </details>
     </div>
   </section>
@@ -2675,164 +2720,6 @@ No meaningful changes to index.html, nothing to commit.</pre>
         <summary>output</summary>
         <pre>build: OK
 ignored 57 run(s) older than 30 days
-wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
-push: OK</pre>
-      </details>
-    </div>
-  </section>
-  <section class="run">
-    <h2>2026-11-20 10:05:04</h2>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - main</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Connecting to Gmail via IMAP...
-Found 172 unread, 216 from the last 9 days (329 unique candidates). Fetching headers...
-  fetched 10/329
-    ... 31 more progress lines ...
-  fetched 329/329
-322 messages to render. Fetching full content...
-  fetched 10/322
-    ... 31 more progress lines ...
-  fetched 322/322
-Categorizing 322 messages...
-Labeling and marking as read 177 messages...
-  processed 10/177
-    ... 16 more progress lines ...
-  processed 177/177
-Applied labels to 177/177, marked 177/177 as read.
-Rendering HTML page...
-Wrote 322 categorized messages to output/index.html
-Summarizing categories with Claude...
-  using the claude CLI (/Users/marek/.local/bin/claude) — no API credits spent
-  [1/9] Private / Personal (127 messages)...
-    retry 1/3 in 2.0s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.1s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.2s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Private / Personal: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [2/9] Account &amp; Security (16 messages)...
-    retry 1/3 in 2.3s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.9s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.2s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Account &amp; Security: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [3/9] Orders &amp; Shipping (2 messages)...
-    retry 1/3 in 2.4s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.6s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.7s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Orders &amp; Shipping: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [4/9] Finance (12 messages)...
-    retry 1/3 in 2.6s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.4s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.5s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Finance: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [5/9] Family / Kids monitoring (3 messages)...
-    retry 1/3 in 2.4s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.3s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.8s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Family / Kids monitoring: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [6/9] Social (20 messages)...
-    retry 1/3 in 2.9s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 5.0s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.1s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Social: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [7/9] Sport notifications (30 messages)...
-    retry 1/3 in 2.8s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 5.0s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.6s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Sport notifications: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [8/9] Offers (71 messages)...
-    retry 1/3 in 2.3s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.9s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.6s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Offers: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [9/9] Newsletter (41 messages)...
-    retry 1/3 in 2.9s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.9s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.9s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Newsletter: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-No sections were summarized — skipping the brief page.</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - purge</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Connecting to Gmail via IMAP...
-Found 28 messages matching: (label:newsletter OR label:newsletters OR label:social OR label:offers OR label:sport-notifications) is:read older_than:14d
-Fetching headers for review...
-  fetched 10/28
-  fetched 20/28
-  fetched 28/28
-  [Wed, 04 Nov 2026 21:20:52 +0000] anonymous@example.com: Check if a call is really from Wise
-  [Thu, 05 Nov 2026 16:33:14 +0100] anonymous@example.com: ⚓ Säkra årets mysigaste julfirande - boka nu!
-  [Fri, 06 Nov 2026 08:08:43 +0000] anonymous@example.com: Outlet-fynd till ännu bättre pris 💥
-  [Thu, 05 Nov 2026 09:02:18 +0000] anonymous@example.com:  Pressure test your 2027 Salesforce AI roadmap
-  [Thu, 05 Nov 2026 06:30:17 +0000] anonymous@example.com: Belysningen som gör julen!
-  [Thu, 05 Nov 2026 13:10:57 +0000] anonymous@example.com: Julhandla med ditt Bank Norwegian-kort 🎁
-  [Wed, 04 Nov 2026 10:30:14 +0000] anonymous@example.com: Rosa oktober - Tack för ditt stöd 💗
-  [Thu, 05 Nov 2026 18:51:37 +0000] anonymous@example.com: 📨 Invite your loved ones to your Family profile
-  [Wed, 04 Nov 2026 17:40:58 +0000] anonymous@example.com: What on Earth Is SIforce? Community Reacts to Rebrand | Salesforce Acquires Again
-  [Thu, 05 Nov 2026 11:17:08 +0000] anonymous@example.com: GTA VI närmar sig, TCL TV upp till 50% och nya deals i Gaming Crate!
-  [Fri, 06 Nov 2026 09:06:44 +0000] anonymous@example.com: Nu kör vi!💥
-  [Fri, 06 Nov 2026 07:45:45 +0000] anonymous@example.com: Månadens nyheter
-  [Wed, 04 Nov 2026 14:10:39 +0000] anonymous@example.com: Spara upp till 7000:- på Nocpix 💥
-  [Wed, 04 Nov 2026 18:26:50 +0100] anonymous@example.com: Lisa Sjöberg har svarat i forumet...
-  [Thu, 05 Nov 2026 19:03:56 +0000] anonymous@example.com: You have 5 new invitations
-  [Wed, 04 Nov 2026 01:32:57 -0800] anonymous@example.com: Close the Impact Gap with B2B Network Intelligence
-  [Thu, 05 Nov 2026 20:45:54 +0000] anonymous@example.com: The strumming mistake I see most often
-  [Wed, 04 Nov 2026 18:32:43 +0000] anonymous@example.com: Domstol ger grönt ljus för skola i Järvastaden
-  [Thu, 05 Nov 2026 11:37:57 +0100] anonymous@example.com: Takbox Twistboxes – stor på resan, liten hemma
-  [Wed, 04 Nov 2026 15:08:06 +0000] anonymous@example.com: Kallelse Team 13 U14: Träning 2026-11-07 12:00 för Matej Smerak
-  [Thu, 05 Nov 2026 14:18:57 +0000] anonymous@example.com: 🎁 Novembererbjudande
-  [Thu, 05 Nov 2026 10:52:22 +0100] anonymous@example.com: Sveriges största julbord på La Botanica
-  [Thu, 05 Nov 2026 04:04:56 +0000] anonymous@example.com: Michal Verner - Salesforce Development Team Leader reacted to this post: Licences bought, rollout…
-  [Thu, 05 Nov 2026 14:11:51 +0100] anonymous@example.com: Gratis hållbarhetsdag 14 november!
-  [Wed, 04 Nov 2026 12:54:30 +0000] anonymous@example.com: Stötta Gnaget på plats i säsongsavslutningen
-  [Wed, 04 Nov 2026 17:05:49 +0000] anonymous@example.com: Stop rewriting your web app to fit Lambda
-  [Wed, 04 Nov 2026 11:03:02 -0600] anonymous@example.com: NYHET: Upptäck Kronocamping – Lidköping hos First Camp! 🏕️
-  [Wed, 04 Nov 2026 16:59:56 +0100] anonymous@example.com: Vill du vara med på vår resa mot stjärnorna?
-
-Deleting 28 messages...
-  moved to trash 10/28
-  moved to trash 20/28
-  moved to trash 28/28
-Purging 28 messages from Trash...
-Permanently deleted 28 messages.</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>AIK Calendar - update</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Wrote 108 events to index.html
-[main 88355bc] update 2026-11-20
- 1 file changed, 3 insertions(+), 3 deletions(-)
-[stderr]
-To https://github.com/smerakm/aikp12calendar.git
-   40c9073..88355bc  main -&gt; main</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Publish logs page</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>build: OK
-ignored 56 run(s) older than 30 days
 wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
 push: OK</pre>
       </details>
