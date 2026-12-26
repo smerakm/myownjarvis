@@ -63,7 +63,162 @@
   <main>
     <a class="back" href="index.html">&larr; Jarvis</a>
     <h1>Logs</h1>
-    <p class="built">Rebuilt 2026-12-24 09:12 UTC &middot; source: logs &middot; last 30 days</p>
+    <p class="built">Rebuilt 2026-12-26 13:06 UTC &middot; source: logs &middot; last 30 days</p>
+  <section class="run">
+    <h2>2026-12-25 10:29:44</h2>
+    <div class="task">
+      <div class="task-head">
+        <span>Email Crawl - main</span>
+        <span class="badge bad">FAILED (exit 1)</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Connecting to Gmail via IMAP...
+Found 278 unread, 217 from the last 9 days (388 unique candidates). Fetching headers...
+[stderr]
+Traceback (most recent call last):
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/main.py&quot;, line 67, in main
+    headers = imap_client.fetch_headers(conn, candidate_uids)
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/imap_client.py&quot;, line 78, in fetch_headers
+    return _fetch(conn, uids, &quot;BODY.PEEK[HEADER]&quot;)
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/imap_client.py&quot;, line 66, in _fetch
+    typ, msg_data = conn.uid(&quot;fetch&quot;, uid, f&quot;(X-GM-THRID {spec})&quot;)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 890, in uid
+    typ, dat = self._simple_command(name, command, *args)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1230, in _simple_command
+    return self._command_complete(name, self._command(name, *args))
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1047, in _command_complete
+    typ, data = self._get_tagged_response(tag, expect_bye=logout)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1173, in _get_tagged_response
+    self._get_response()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1075, in _get_response
+    resp = self._get_line()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1183, in _get_line
+    line = self.readline()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 323, in readline
+    line = self.file.readline(_MAXLINE + 1)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py&quot;, line 704, in readinto
+    return self._sock.recv_into(b)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1241, in recv_into
+    return self.read(nbytes, buffer)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1099, in read
+    return self._sslobj.read(len, buffer)
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1006, in _command
+    self.send(data + CRLF)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 332, in send
+    self.sock.sendall(data)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1204, in sendall
+    v = self.send(byte_view[count:])
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1173, in send
+    return self._sslobj.write(data)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/main.py&quot;, line 120, in &lt;module&gt;
+    main()
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/main.py&quot;, line 104, in main
+    conn.logout()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 642, in logout
+    typ, dat = self._simple_command(&#x27;LOGOUT&#x27;)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1230, in _simple_command
+    return self._command_complete(name, self._command(name, *args))
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1008, in _command
+    raise self.abort(&#x27;socket error: %s&#x27; % val)
+imaplib.abort: socket error: [Errno 32] Broken pipe</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>Email Crawl - purge</span>
+        <span class="badge bad">FAILED (exit 1)</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Connecting to Gmail via IMAP...
+Found 82 messages matching: (label:newsletter OR label:newsletters OR label:social OR label:offers OR label:sport-notifications) is:read older_than:14d
+Fetching headers for review...
+  fetched 10/82
+[stderr]
+Traceback (most recent call last):
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/purge_old.py&quot;, line 56, in main
+    headers = imap_client.fetch_headers(conn, uids)
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/imap_client.py&quot;, line 78, in fetch_headers
+    return _fetch(conn, uids, &quot;BODY.PEEK[HEADER]&quot;)
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/imap_client.py&quot;, line 66, in _fetch
+    typ, msg_data = conn.uid(&quot;fetch&quot;, uid, f&quot;(X-GM-THRID {spec})&quot;)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 890, in uid
+    typ, dat = self._simple_command(name, command, *args)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1230, in _simple_command
+    return self._command_complete(name, self._command(name, *args))
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1047, in _command_complete
+    typ, data = self._get_tagged_response(tag, expect_bye=logout)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1173, in _get_tagged_response
+    self._get_response()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1075, in _get_response
+    resp = self._get_line()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1183, in _get_line
+    line = self.readline()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 323, in readline
+    line = self.file.readline(_MAXLINE + 1)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socket.py&quot;, line 704, in readinto
+    return self._sock.recv_into(b)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1241, in recv_into
+    return self.read(nbytes, buffer)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1099, in read
+    return self._sslobj.read(len, buffer)
+ConnectionResetError: [Errno 54] Connection reset by peer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1006, in _command
+    self.send(data + CRLF)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 332, in send
+    self.sock.sendall(data)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1204, in sendall
+    v = self.send(byte_view[count:])
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/ssl.py&quot;, line 1173, in send
+    return self._sslobj.write(data)
+BrokenPipeError: [Errno 32] Broken pipe
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/purge_old.py&quot;, line 86, in &lt;module&gt;
+    main()
+  File &quot;/Users/marek/LABS/01-projects/Email_Crawl/purge_old.py&quot;, line 82, in main
+    conn.logout()
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 642, in logout
+    typ, dat = self._simple_command(&#x27;LOGOUT&#x27;)
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1230, in _simple_command
+    return self._command_complete(name, self._command(name, *args))
+  File &quot;/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/imaplib.py&quot;, line 1008, in _command
+    raise self.abort(&#x27;socket error: %s&#x27; % val)
+imaplib.abort: socket error: [Errno 32] Broken pipe</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>AIK Calendar - update</span>
+        <span class="badge ok">OK</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>[stdout]
+Wrote 104 events to index.html
+No meaningful changes to index.html, nothing to commit.</pre>
+      </details>
+    </div>
+  </section>
   <section class="run">
     <h2>2026-12-24 10:12:50</h2>
     <div class="task">
@@ -88,6 +243,19 @@
         <pre>[stdout]
 Wrote 104 events to index.html
 No meaningful changes to index.html, nothing to commit.</pre>
+      </details>
+    </div>
+    <div class="task">
+      <div class="task-head">
+        <span>Publish logs page</span>
+        <span class="badge ok">OK</span>
+      </div>
+      <details>
+        <summary>output</summary>
+        <pre>build: OK
+ignored 90 run(s) older than 30 days
+wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
+push: OK</pre>
       </details>
     </div>
   </section>
@@ -2603,206 +2771,6 @@ No meaningful changes to index.html, nothing to commit.</pre>
         <summary>output</summary>
         <pre>build: OK
 ignored 63 run(s) older than 30 days
-wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
-push: OK</pre>
-      </details>
-    </div>
-  </section>
-  <section class="run">
-    <h2>2026-11-26 10:05:04</h2>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - main</span>
-        <span class="badge skip">SKIPPED (not scheduled today)</span>
-      </div>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - purge</span>
-        <span class="badge skip">SKIPPED (not scheduled today)</span>
-      </div>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>AIK Calendar - update</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Wrote 108 events to index.html
-[main b60b0e1] update 2026-11-26
- 1 file changed, 24 insertions(+), 24 deletions(-)
-[stderr]
-To https://github.com/smerakm/aikp12calendar.git
-   eb1da30..b60b0e1  main -&gt; main</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Publish logs page</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>build: OK
-ignored 62 run(s) older than 30 days
-wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
-push: OK</pre>
-      </details>
-    </div>
-  </section>
-  <section class="run">
-    <h2>2026-11-25 10:05:00</h2>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - main</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Connecting to Gmail via IMAP...
-Found 157 unread, 231 from the last 9 days (333 unique candidates). Fetching headers...
-  fetched 10/333
-    ... 32 more progress lines ...
-  fetched 333/333
-306 messages to render. Fetching full content...
-  fetched 10/306
-    ... 29 more progress lines ...
-  fetched 306/306
-Categorizing 306 messages...
-Labeling and marking as read 176 messages...
-  processed 10/176
-    ... 16 more progress lines ...
-  processed 176/176
-Applied labels to 176/176, marked 176/176 as read.
-Rendering HTML page...
-Wrote 306 categorized messages to output/index.html
-Summarizing categories with Claude...
-  using the claude CLI (/Users/marek/.local/bin/claude) — no API credits spent
-  [1/9] Private / Personal (119 messages)...
-    retry 1/3 in 2.5s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.7s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.4s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Private / Personal: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [2/9] Account &amp; Security (10 messages)...
-    retry 1/3 in 2.4s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.8s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.6s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Account &amp; Security: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [3/9] Orders &amp; Shipping (1 messages)...
-    retry 1/3 in 2.9s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.3s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.2s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Orders &amp; Shipping: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [4/9] Finance (13 messages)...
-    retry 1/3 in 2.0s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.6s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.2s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Finance: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [5/9] Family / Kids monitoring (5 messages)...
-    retry 1/3 in 2.6s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.5s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.5s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Family / Kids monitoring: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [6/9] Social (21 messages)...
-    retry 1/3 in 2.1s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.8s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.1s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Social: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [7/9] Sport notifications (16 messages)...
-    retry 1/3 in 2.9s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.6s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.4s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Sport notifications: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [8/9] Offers (79 messages)...
-    retry 1/3 in 2.4s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.1s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.3s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Offers: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-  [9/9] Newsletter (42 messages)...
-    retry 1/3 in 2.9s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 2/3 in 4.7s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    retry 3/3 in 8.7s (claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs)
-    warning: could not summarize Newsletter: claude CLI call failed after 4 attempts: claude CLI failed: Failed to authenticate: this login reached its time limit and cannot be renewed. Run `claude auth login` to sign in again, or use `claude setup-token` and set CLAUDE_CODE_OAUTH_TOKEN for unattended jobs
-No sections were summarized — skipping the brief page.</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Email Crawl - purge</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Connecting to Gmail via IMAP...
-Found 30 messages matching: (label:newsletter OR label:newsletters OR label:social OR label:offers OR label:sport-notifications) is:read older_than:14d
-Fetching headers for review...
-  fetched 10/30
-  fetched 20/30
-  fetched 30/30
-  [Tue, 10 Nov 2026 08:55:08 +0000] anonymous@example.com: Vilket blir ditt drömhus i fjällen? ❄️
-  [Tue, 10 Nov 2026 20:00:19 +0000] anonymous@example.com: Kallelse Motionslag Herr-Syd: Innebandy 2026-11-15 21:00 för Marek Smerak
-  [Tue, 10 Nov 2026 06:03:22 -0600] anonymous@example.com: 4 skäl att älska vintersemester! ❄️
-  [Mon, 09 Nov 2026 18:31:00 +0000] anonymous@example.com: Kritiserade hus får godkänt i domstol
-  [Tue, 10 Nov 2026 14:03:47 +0100] anonymous@example.com: Black Friday Has Started | Save Up to 💸€2000
-  [Mon, 09 Nov 2026 15:01:02 +0100] anonymous@example.com: Fira julen i Kungsberget
-  [Tue, 10 Nov 2026 06:23:27 -0600] anonymous@example.com: Du har låst upp exklusiva erbjudanden på hotellvistelser
-  [Mon, 09 Nov 2026 18:58:09 +0000] anonymous@example.com: You have 5 new invitations
-  [Tue, 10 Nov 2026 09:14:56 +0000] anonymous@example.com: What’s new in Claude Code: Fable 5.2, easier cloud setup, and more
-  [Wed, 11 Nov 2026 08:16:30 +0000] anonymous@example.com: BLACK WEEKS – spara upp till 70 %
-  [Mon, 09 Nov 2026 20:42:11 +0000] anonymous@example.com: Lars Böttcher - Co-Founder and Group General Counsel just posted something that might be of interest to you
-  [Mon, 09 Nov 2026 14:34:53 +0000] anonymous@example.com: Fyndläge på tusentals produkter! 💥
-  [Tue, 10 Nov 2026 17:36:50 +0000] anonymous@example.com: Your Salesforce Salary Insights Could Win You $100
-  [Tue, 10 Nov 2026 07:33:16 +0100] anonymous@example.com: 2 nya bostäder i din bevakning på Booli 🎉
-  [Tue, 10 Nov 2026 08:14:47 +0000] anonymous@example.com: Kampanj på Mammotion! 🤑
-  [Mon, 09 Nov 2026 19:13:08 +0000] anonymous@example.com: This is your kind of sci-fi
-  [Mon, 09 Nov 2026 23:34:09 +0000] anonymous@example.com: Come play with the band!
-  [Mon, 09 Nov 2026 10:04:55 +0000] anonymous@example.com: 33 people viewed your profile
-  [Tue, 10 Nov 2026 13:03:29 +0000] anonymous@example.com: ✈️ Svep åt höger för 20 % rabatt!
-  [Tue, 10 Nov 2026 06:15:06 +0000] anonymous@example.com: Veckans klubba: NAKED 2 -40 %
-  [Wed, 11 Nov 2026 06:01:41 +0000] anonymous@example.com: Vi firar Singles day 💛
-  [Tue, 10 Nov 2026 07:45:35 +0000] anonymous@example.com: SuperSpenn Tuesday and Wednesday!
-  [Tue, 10 Nov 2026 07:13:10 +0100] anonymous@example.com: Sissela Benn om jobbkritik och så kan du stärka din motståndskraft
-  [Tue, 10 Nov 2026 11:57:19 +0000] anonymous@example.com: Coming on Thursday, 12 November... The Christmas Switch
-  [Mon, 09 Nov 2026 09:46:36 +0000] anonymous@example.com: Zdeněk Kadlec
-  [Mon, 09 Nov 2026 14:01:59 +0000] anonymous@example.com: Black Weeks närmar sig!
-  [Wed, 11 Nov 2026 08:06:56 +0000] anonymous@example.com: Värmande favoriter för hela familjen 🔥
-  [Mon, 09 Nov 2026 17:52:18 +0000] anonymous@example.com: Where Are Early Agentforce Adopters Now? | Salesforce Requirements Decision Guide
-  [Tue, 10 Nov 2026 14:16:32 +0100] anonymous@example.com: Inspiration och upplevelser före jul!
-  [Mon, 09 Nov 2026 01:36:08 -0800] anonymous@example.com: Klara, färdiga, köp Surface till jul
-
-Deleting 30 messages...
-  moved to trash 10/30
-  moved to trash 20/30
-  moved to trash 30/30
-Purging 30 messages from Trash...
-Permanently deleted 30 messages.</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>AIK Calendar - update</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>[stdout]
-Wrote 108 events to index.html
-No meaningful changes to index.html, nothing to commit.</pre>
-      </details>
-    </div>
-    <div class="task">
-      <div class="task-head">
-        <span>Publish logs page</span>
-        <span class="badge ok">OK</span>
-      </div>
-      <details>
-        <summary>output</summary>
-        <pre>build: OK
-ignored 61 run(s) older than 30 days
 wrote /Users/marek/LABS/01-projects/JarvisPages/logs.html (30 run(s), 119 task(s))
 push: OK</pre>
       </details>
